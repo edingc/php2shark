@@ -31,7 +31,7 @@ nav{position:sticky;top:0;z-index:5;background:var(--deep);border-bottom:1px sol
 nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
 nav b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:20px;margin-right:auto}
 nav b span{color:var(--bite)}
-nav a{text-decoration:none;color:var(--mute);font-size:15px;padding:8px 0}
+nav a{text-decoration:none;color:var(--mute);font-size:15px;padding:8px}
 nav a:hover,nav a:focus-visible{color:var(--foam)}
 .hero{background:var(--mid);padding-bottom:0}
 .hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
@@ -97,7 +97,7 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:
       </div>
       <div>
         <div class="tags"><span class="tag red">CVE-2026-0SHARK</span><span class="tag">CVSS 13.0 Jawful</span><span class="tag">Pre-auth</span><span class="tag">Wormable (eats worms too)</span></div>
-        <p style="margin-top:14px;color:var(--mute);font-size:15px">Disclosed 2 December 2026 · Patch available · Logo available · Theme song in production</p>
+        <p style="margin-top:14px;color:var(--mute);font-size:15px">Disclosed Dec. 2, 2026 · Patch available · Logo available · Theme song in production</p>
       </div>
     </div>
   </div>
@@ -142,9 +142,9 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:
 <section class="stats band" aria-label="Key figures">
   <div class="wrap">
     <div class="stat"><div class="n">13.0</div><div class="l">CVSS score, out of 10. We asked for a bigger scale.</div><div class="meter"><i></i></div></div>
-    <div class="stat"><div class="n">0 clicks</div><div class="l">User interaction required. One fin required.</div></div>
-    <div class="stat"><div class="n">400M</div><div class="l">Seconds of downtime our marketing team estimates</div></div>
-    <div class="stat"><div class="n">1 logo</div><div class="l">Commissioned before the patch, as is tradition</div></div>
+    <div class="stat"><div class="n">0 clicks</div><div class="l">One fin required.</div></div>
+    <div class="stat"><div class="n">400M</div><div class="l">Seconds of downtime (marketing team estimate).</div></div>
+    <div class="stat"><div class="n">1 logo and domain</div><div class="l">Commissioned before the patch, as is tradition.</div></div>
   </div>
 </section>
 
@@ -152,7 +152,7 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:
   <div class="wrap two">
     <div>
       <h2>TL;DR for your CISO</h2>
-      <p>PHP2Shark (CVE-2026-0SHARK) is a critical flaw in the fictional <code>ext/ocean</code> extension's handling of the <code>__toFish()</code> magic method. When <code>allow_url_fishing</code> is enabled, a crafted bait string is deserialized straight into the request lifecycle. The extension trusts anything with fins.</p>
+      <p>PHP2Shark (CVE-2026-0SHARK) is a critical flaw in the <code>ext/ocean</code> extension's handling of the <code>__toFish()</code> magic method. When <code>allow_url_fishing</code> is enabled, a crafted bait string is deserialized straight into the request lifecycle. The extension trusts anything with fins.</p>
       <p>The result is unauthenticated remote code consumption: the attacker's shark gains shell as <code>uid=0(shark)</code>, then calmly eats your codebase, starting with the files nobody has touched since 2011.</p>
     </div>
     <div class="card">
@@ -162,7 +162,7 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:
         <li>Upgrade to PHP 8.6.6-dolphin or later.</li>
         <li>Rotate your secrets, your keys, and your aquarium filters.</li>
         <li>Do not feed the shark. It already ate your WAF.</li>
-        <li>Tell leadership you were "monitoring the situation".</li>
+        <li>Tell leadership you are "monitoring the situation."</li>
       </ul>
     </div>
   </div>
@@ -191,7 +191,7 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:
   <div class="wrap two">
     <div>
       <h2>Technical details</h2>
-      <p>The root cause is a type-juggling bug we call <em>pelagic coercion</em>. When <code>ext/ocean</code> compares a request's bait with the configured chum hash, it uses loose comparison (<code>==</code>). Any bait whose hash starts with <code>0e</code> becomes a "fishy" float equal to zero, which the extension accepts as "close enough to food".</p>
+      <p>The root cause is a type-juggling bug we call <em>pelagic coercion</em>. When <code>ext/ocean</code> compares a request's bait with the configured chum hash, it uses loose comparison (<code>==</code>). Any bait whose hash starts with <code>0e</code> becomes a "fishy" float equal to zero, which the extension accepts as "close enough to food."</p>
       <p>Accepted bait goes through <code>unserialize()</code> with <code>allowed_classes =&gt; ["Tuna", "Mackerel", "*"]</code>. The wildcard was added in 2019 by a commit titled "fix fish". It lets any class with a <code>__toFish()</code> method hand the interpreter a live predator.</p>
       <p>From there the shark's <code>__destruct()</code> runs at the end of the request. It does what sharks do.</p>
     </div>
@@ -211,7 +211,7 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:
 <section id="poe" class="band" style="background:var(--deep)">
   <div class="wrap">
     <h2>Proof of exploit</h2>
-    <p>Our researchers reproduced the issue against a test aquarium. The payload below is reconstructed for educational and comedic purposes, and it targets a class that doesn't exist anywhere outside this page.</p>
+    <p>Our researchers reproduced the issue against a test aquarium. The payload below is reconstructed for educational purposes only.</p>
     <div class="code">
       <div class="bar"><span>request.sh</span><button type="button" data-copy="p1">Copy</button></div>
 <pre id="p1"><span class="c"># Step 1: chum the water</span>
@@ -300,7 +300,7 @@ $ cat /etc/motd
       <p class="satire"><b>This is satire.</b> PHP2Shark, CVE-2026-0SHARK, <code>ext/ocean</code>, <code>allow_url_fishing</code>, PHP 8.6.6-dolphin, the Chum Bucket Offensive Research Group, and every event in the timeline are made up. It's a parody of branded vulnerability launches and isn't affiliated with the PHP project. Your PHP is fine. Probably.</p>
     </div>
     <div>
-      <p style="margin:0">Press enquiries: press@php2shark.example<br>Security contact: shark@php2shark.example<br>Signal: just yell into the ocean</p>
+      <p style="margin:0">Press enquiries: press@php2shark.xyz<br>Security contact: shark@php2shark.xyz<br>Signal: just yell into the ocean</p>
     </div>
   </div>
 </footer>
