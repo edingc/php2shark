@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHP2Shark</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a breathless branded-vulnerability microsite, played completely straight, as satire
+   IDEA the logo-and-a-domain bug launch page, staged in the open ocean
+   PICTURE a large shark crunching a purple block of code in deep water, crumbs of syntax drifting off
+   COLOUR one fixed night-sea world: abyss blue, foam white, bite red accent, code purple
+   TYPE Archivo Black display + IBM Plex Sans text + Plex Mono for payloads
+   LAYOUT nav, title band over a full-width scene, then stats strip, then sections in two columns stacking under 600px */
+:root{color-scheme:dark;--bg:#04233a;--deep:#021827;--mid:#0a4566;--foam:#e9f6fb;--mute:#9fc3d6;--bite:#ff5a4e;--code:#8f93d6;--line:#1a5578}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--foam);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--foam);text-decoration-color:var(--bite);text-underline-offset:3px}
+h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(44px,8vw,96px)}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:20px;letter-spacing:0}
+p{margin:0 0 1em;max-width:68ch}
+code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:var(--deep);padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+nav b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:20px;margin-right:auto}
+nav b span{color:var(--bite)}
+nav a{text-decoration:none;color:var(--mute);font-size:15px;padding:8px 0}
+nav a:hover,nav a:focus-visible{color:var(--foam)}
+.hero{background:var(--mid);padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.lede{font-size:19px;color:var(--foam)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tag{border:1px solid var(--foam);border-radius:999px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.tag.red{background:var(--bite);border-color:var(--bite);color:#2a0400;font-weight:700}
+.scene{position:relative;margin-top:28px;height:clamp(260px,38vw,460px)}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media(prefers-reduced-motion:no-preference){.chomp{animation:chomp 2.4s ease-in-out infinite;transform-origin:300px 250px}@keyframes chomp{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(-3deg)}88%{transform:rotate(1deg)}}}
+.stats{background:var(--deep);border-block:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:24px}
+.stat .n{font-family:"Archivo Black",sans-serif;font-size:clamp(34px,5vw,52px);line-height:1;color:var(--bite);white-space:nowrap}
+.stat .l{color:var(--mute);font-size:15px;margin-top:6px}
+.meter{height:14px;background:var(--line);border-radius:7px;overflow:hidden;margin-top:10px}
+.meter i{display:block;height:100%;width:130%;max-width:100%;background:var(--bite)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px}
+.card{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:22px}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+ul{padding-left:1.2em;margin:0 0 1em}
+li{margin-bottom:.4em}
+.code{position:relative;background:#010f19;border:1px solid var(--line);border-radius:12px;margin:0 0 20px}
+.code .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line);color:var(--mute);font-size:14px}
+.code pre{margin:0;padding:16px;overflow-x:auto;font:14px/1.6 "IBM Plex Mono",monospace;color:var(--foam)}
+.code .c{color:#6f8fa3}.code .k{color:var(--code)}.code .s{color:#8fe0b5}.code .r{color:var(--bite)}
+button{font:500 14px "IBM Plex Sans",sans-serif;min-height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--foam);background:transparent;color:var(--foam);cursor:pointer}
+button:hover{background:var(--foam);color:var(--deep)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--bite);outline-offset:2px}
+.tl{list-style:none;padding:0;margin:0;border-left:3px solid var(--bite)}
+.tl li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:0 0 22px 20px;margin:0;position:relative}
+.tl li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--bite)}
+.tl time{font-family:"Archivo Black",sans-serif;font-size:17px;white-space:nowrap}
+.tl b{display:block;font-size:17px}
+.tl span{color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500}
+td.v{white-space:nowrap}
+.ok{color:#8fe0b5}.bad{color:var(--bite)}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px;min-height:28px}
+details p{margin:10px 0 0}
+.cta{background:var(--bite);color:#2a0400}
+.cta h2{color:#2a0400}
+.cta .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.cta a.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;background:#2a0400;color:#fff;text-decoration:none;font-weight:700}
+footer{background:var(--deep);color:var(--mute);font-size:14px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}
+.satire{border:1px dashed var(--mute);border-radius:8px;padding:12px 14px;color:var(--foam)}
+@media(max-width:760px){.hero .top,.two,footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav .links{width:100%;display:flex;gap:16px;overflow-x:auto}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>PHP2<span>Shark</span></b><div class="links"><a href="#tldr">TL;DR</a><a href="#affected">Am I affected?</a><a href="#details">Details</a><a href="#poe">Proof of exploit</a><a href="#timeline">Timeline</a><a href="#faq">FAQ</a></div></div></nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>PHP2Shark</h1>
+        <p class="lede">The first vulnerability that doesn't just execute your code. It eats it. A pelagic deserialization flaw lets an unauthenticated apex predator turn any PHP app into an all-you-can-eat buffet.</p>
+      </div>
+      <div>
+        <div class="tags"><span class="tag red">CVE-2026-0SHARK</span><span class="tag">CVSS 13.0 Jawful</span><span class="tag">Pre-auth</span><span class="tag">Wormable (eats worms too)</span></div>
+        <p style="margin-top:14px;color:var(--mute);font-size:15px">Disclosed 2 December 2026 · Patch available · Logo available · Theme song in production</p>
+      </div>
+    </div>
+  </div>
+  <div class="scene" aria-hidden="false">
+    <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A shark biting a purple block of PHP code underwater while braces and semicolons drift away">
+      <defs>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a4566"/><stop offset="1" stop-color="#04233a"/></linearGradient>
+        <g id="bub"><circle r="1" fill="none" stroke="#e9f6fb" stroke-width=".18" opacity=".7"/></g>
+      </defs>
+      <rect width="1200" height="460" fill="url(#sea)"/>
+      <g fill="#e9f6fb" opacity=".06"><path d="M180 0 L260 0 L120 460 L40 460Z"/><path d="M520 0 L570 0 L470 460 L410 460Z"/><path d="M880 0 L960 0 L900 460 L800 460Z"/></g>
+      <path d="M0 420 Q 200 395 400 418 T 800 412 T 1200 408 L1200 460 L0 460Z" fill="#0d3a52"/>
+      <path d="M90 420 q -14 -70 8 -130 q -24 60 -2 130" fill="#1f6b5a"/>
+      <path d="M120 422 q 10 -50 -6 -96 q 22 46 12 96" fill="#2a8a6f"/>
+      <path d="M1080 414 q 16 -80 -8 -150 q 30 70 18 150" fill="#1f6b5a"/>
+      <g id="bubbles"></g>
+      <g transform="translate(250 40) scale(1.55)">
+        <polygon points="215,172 292,214 225,258" fill="#5a1520"/>
+        <rect x="118" y="190" width="134" height="52" rx="10" fill="#8f93d6"/>
+        <rect x="118" y="230" width="134" height="12" rx="6" fill="#6f73b8"/>
+        <text x="180" y="223" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="19" fill="#ffffff">&lt;?php</text>
+        <path d="M400 148 L 440 74 L 474 152 Z" fill="#4e5f72"/>
+        <g class="chomp">
+          <path d="M215 172 Q 320 120 480 145 Q 580 158 620 188 L 662 135 L 652 208 L 668 285 L 616 228 Q 560 262 470 264 Q 330 270 225 258 L 292 214 Z" fill="#6b7c8f"/>
+          <path d="M235 168 Q 330 128 470 150 Q 560 160 606 186 Q 520 168 440 166 Q 330 162 235 168Z" fill="#8597ab"/>
+          <path d="M240 250 Q 340 262 470 258 Q 560 255 612 226 Q 520 238 420 236 Q 330 232 268 236 Z" fill="#e6ecf1"/>
+          <path d="M385 244 L 352 312 L 438 252 Z" fill="#4e5f72"/>
+          <circle cx="305" cy="172" r="7" fill="#0b1118"/><circle cx="307" cy="169" r="2" fill="#fff"/>
+          <path d="M345 180 q 6 20 0 40 M 358 178 q 6 22 0 44 M 371 176 q 6 24 0 48" fill="none" stroke="#45556a" stroke-width="2.5" stroke-linecap="round"/>
+          <g fill="#fff"><polygon points="221,175 233,181 226,190"/><polygon points="236,183 248,190 241,198"/><polygon points="251,192 263,198 256,206"/><polygon points="266,200 278,207 271,214"/><polygon points="276,224 288,217 283,208"/><polygon points="262,233 274,226 269,217"/><polygon points="249,241 261,235 255,226"/><polygon points="235,250 247,244 242,235"/></g>
+        </g>
+      </g>
+      <g font-family="IBM Plex Mono, monospace" fill="#8f93d6">
+        <text x="200" y="250" font-size="34">{</text><text x="150" y="330" font-size="30">;</text>
+        <text x="215" y="378" font-size="32">}</text><text x="110" y="290" font-size="24">-&gt;</text>
+        <text x="170" y="200" font-size="22">$</text>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<section class="stats band" aria-label="Key figures">
+  <div class="wrap">
+    <div class="stat"><div class="n">13.0</div><div class="l">CVSS score, out of 10. We asked for a bigger scale.</div><div class="meter"><i></i></div></div>
+    <div class="stat"><div class="n">0 clicks</div><div class="l">User interaction required. One fin required.</div></div>
+    <div class="stat"><div class="n">400M</div><div class="l">Seconds of downtime our marketing team estimates</div></div>
+    <div class="stat"><div class="n">1 logo</div><div class="l">Commissioned before the patch, as is tradition</div></div>
+  </div>
+</section>
+
+<section id="tldr" class="band">
+  <div class="wrap two">
+    <div>
+      <h2>TL;DR for your CISO</h2>
+      <p>PHP2Shark (CVE-2026-0SHARK) is a critical flaw in the fictional <code>ext/ocean</code> extension's handling of the <code>__toFish()</code> magic method. When <code>allow_url_fishing</code> is enabled, a crafted bait string is deserialized straight into the request lifecycle. The extension trusts anything with fins.</p>
+      <p>The result is unauthenticated remote code consumption: the attacker's shark gains shell as <code>uid=0(shark)</code>, then calmly eats your codebase, starting with the files nobody has touched since 2011.</p>
+    </div>
+    <div class="card">
+      <h3>What you should do right now</h3>
+      <ul>
+        <li>Set <code>allow_url_fishing = Off</code> in <code>php.ini</code>.</li>
+        <li>Upgrade to PHP 8.6.6-dolphin or later.</li>
+        <li>Rotate your secrets, your keys, and your aquarium filters.</li>
+        <li>Do not feed the shark. It already ate your WAF.</li>
+        <li>Tell leadership you were "monitoring the situation".</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="affected" class="band" style="background:var(--deep)">
+  <div class="wrap">
+    <h2>Am I affected?</h2>
+    <p>If you run PHP near any body of water, probably. If you run PHP 5.x, the shark has been living in your server since 2014 and considers it home.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Version</th><th>Status</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td class="v">5.x</td><td class="bad">Fully digested</td><td>Ocean floor. Visit only with a submarine.</td></tr>
+          <tr><td class="v">7.0 – 7.4</td><td class="bad">Vulnerable</td><td>The shark prefers these. Tender, well-aged.</td></tr>
+          <tr><td class="v">8.0 – 8.6.5</td><td class="bad">Vulnerable</td><td>Typed properties slow it down by roughly four seconds.</td></tr>
+          <tr><td class="v">8.6.6-dolphin</td><td class="ok">Patched</td><td>Ships with a dolphin. Sharks hate dolphins.</td></tr>
+          <tr><td class="v">Any, in a lake</td><td class="ok">Safe</td><td>Freshwater deployments are out of scope. Bull sharks under investigation.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="details" class="band">
+  <div class="wrap two">
+    <div>
+      <h2>Technical details</h2>
+      <p>The root cause is a type-juggling bug we call <em>pelagic coercion</em>. When <code>ext/ocean</code> compares a request's bait with the configured chum hash, it uses loose comparison (<code>==</code>). Any bait whose hash starts with <code>0e</code> becomes a "fishy" float equal to zero, which the extension accepts as "close enough to food".</p>
+      <p>Accepted bait goes through <code>unserialize()</code> with <code>allowed_classes =&gt; ["Tuna", "Mackerel", "*"]</code>. The wildcard was added in 2019 by a commit titled "fix fish". It lets any class with a <code>__toFish()</code> method hand the interpreter a live predator.</p>
+      <p>From there the shark's <code>__destruct()</code> runs at the end of the request. It does what sharks do.</p>
+    </div>
+    <div class="card">
+      <h3>Attack chain</h3>
+      <ol style="padding-left:1.2em;margin:0">
+        <li>Attacker sends bait with an <code>X-Forwarded-Fin</code> header.</li>
+        <li>Loose comparison waves it through as zero-calorie food.</li>
+        <li><code>unserialize()</code> hatches a <code>Shark</code> object.</li>
+        <li><code>__toFish()</code> takes the shark into the request scope.</li>
+        <li><code>__destruct()</code> fires. Your <code>vendor/</code> folder is now lunch.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="poe" class="band" style="background:var(--deep)">
+  <div class="wrap">
+    <h2>Proof of exploit</h2>
+    <p>Our researchers reproduced the issue against a test aquarium. The payload below is reconstructed for educational and comedic purposes, and it targets a class that doesn't exist anywhere outside this page.</p>
+    <div class="code">
+      <div class="bar"><span>request.sh</span><button type="button" data-copy="p1">Copy</button></div>
+<pre id="p1"><span class="c"># Step 1: chum the water</span>
+curl -X CHOMP https://aquarium.example/index.php \
+  -H <span class="s">"X-Forwarded-Fin: dorsal"</span> \
+  -H <span class="s">"User-Agent: Mozilla/5.0 (Pelagic; Apex 4.2)"</span> \
+  --data-urlencode <span class="s">'bait=O:5:"Shark":2:{s:4:"fins";i:3;s:5:"teeth";s:8:"infinite";}'</span> \
+  --data-urlencode <span class="s">'chum=240610708'</span>   <span class="c"># md5 starts with 0e, sorry</span></pre>
+    </div>
+    <div class="code">
+      <div class="bar"><span>response</span><button type="button" data-copy="p2">Copy</button></div>
+<pre id="p2">HTTP/1.1 <span class="r">418 I'm a Shark</span>
+X-Powered-By: PHP/8.6.5
+X-Snack-Status: consumed
+Content-Type: text/plain
+
+$ id
+uid=0(shark) gid=0(ocean) groups=0(ocean),27(apex),1337(jaws)
+$ ls /var/www/html
+<span class="r">ls: cannot access '/var/www/html': it has been eaten</span>
+$ cat /etc/motd
+<span class="k">we're gonna need a bigger server</span></pre>
+    </div>
+    <p style="color:var(--mute);font-size:15px">Shark and payload are fictional. No PHP installations, real or imaginary, were harmed. One test aquarium was mildly startled.</p>
+  </div>
+</section>
+
+<section id="timeline" class="band">
+  <div class="wrap two">
+    <div>
+      <h2>Disclosure timeline</h2>
+      <ol class="tl">
+        <li><time>2026-06-01</time><div><b>Shark spotted</b><span>A researcher notices a fin in the production logs and assumes it's a CSS bug.</span></div></li>
+        <li><time>2026-06-03</time><div><b>Domain registered</b><span>Logo commissioned. Root cause still unknown. Priorities in order.</span></div></li>
+        <li><time>2026-06-14</time><div><b>Vendor notified</b><span>Report sent by message in a bottle. Encrypted with PGP, the bottle with cork.</span></div></li>
+        <li><time>2026-07-09</time><div><b>Vendor replies</b><span>"Is this about the tuna thing? We closed that as won't fix."</span></div></li>
+        <li><time>2026-08-20</time><div><b>Embargo agreed</b><span>Everyone swears secrecy. Three people put "something big coming" on LinkedIn.</span></div></li>
+        <li><time>2026-10-31</time><div><b>Patch drafted</b><span>Fix replaces <code>==</code> with <code>===</code> and adds a dolphin.</span></div></li>
+        <li><time>2026-11-27</time><div><b>Theme song recorded</b><span>Two notes. Repeated. Getting faster.</span></div></li>
+        <li><time>2026-12-02</time><div><b>Public disclosure</b><span>This page goes live. Shark taken into custody, released on its own recognizance.</span></div></li>
+      </ol>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:20px">
+        <h3>Credit</h3>
+        <p>Discovered by the Chum Bucket Offensive Research Group, with help from a marine biologist who still doesn't know what a server is.</p>
+      </div>
+      <div class="card" style="margin-bottom:20px">
+        <h3>Mitigations</h3>
+        <ul>
+          <li>Upgrade to 8.6.6-dolphin.</li>
+          <li>Set <code>allow_url_fishing = Off</code> and <code>max_teeth_per_request = 0</code>.</li>
+          <li>Remove <code>"*"</code> from <code>allowed_classes</code>. Please. It was never okay.</li>
+          <li>WAF rule: block any request whose body has a dorsal fin in it.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Detection</h3>
+        <p>Search access logs for the <code>CHOMP</code> method or a <code>418</code> response. Two notes of ominous cello coming from the server room is also a strong indicator of compromise.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="band" style="background:var(--deep)">
+  <div class="wrap">
+    <h2>Frequently asked questions</h2>
+    <details open><summary>Is this as bad as PHP2Shell?</summary><p>Worse. A shell runs your commands. A shark doesn't take commands from anyone.</p></details>
+    <details><summary>Can I download the logo?</summary><p>Yes. It's a shark eating your code, in SVG, PNG, and sticker. The sticker is waterproof, for obvious reasons.</p></details>
+    <details><summary>Why does a vulnerability need a website?</summary><p>Without a website, a vulnerability is just a bug. With one it's a brand, a keynote, and a hoodie.</p></details>
+    <details><summary>Has this been exploited in the wild?</summary><p>We have unconfirmed reports from the Great Barrier Reef. Exploitation in captivity has been confirmed at a single aquarium.</p></details>
+    <details><summary>Should I panic?</summary><p>No. Patch, then panic about something else. Sharks can smell fear and also unpatched servers.</p></details>
+  </div>
+</section>
+
+<section class="cta band">
+  <div class="wrap">
+    <h2 style="margin:0">Patch before you're lunch.</h2>
+    <a class="btn" href="#tldr">Read the mitigation steps</a>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <p class="satire"><b>This is satire.</b> PHP2Shark, CVE-2026-0SHARK, <code>ext/ocean</code>, <code>allow_url_fishing</code>, PHP 8.6.6-dolphin, the Chum Bucket Offensive Research Group, and every event in the timeline are made up. It's a parody of branded vulnerability launches and isn't affiliated with the PHP project. Your PHP is fine. Probably.</p>
+    </div>
+    <div>
+      <p style="margin:0">Press enquiries: press@php2shark.example<br>Security contact: shark@php2shark.example<br>Signal: just yell into the ocean</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const g=document.getElementById('bubbles');
+  let s=7,out='';
+  const r=()=>(s=s*16807%2147483647)/2147483647;
+  for(let i=0;i<26;i++){const x=(60+r()*1080).toFixed(0),y=(30+r()*360).toFixed(0),k=(4+r()*9).toFixed(1);out+=`<use href="#bub" transform="translate(${x} ${y}) scale(${k})"/>`}
+  g.innerHTML=out;
+  document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+    const t=document.getElementById(b.dataset.copy).textContent;
+    try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}
+    setTimeout(()=>{b.textContent='Copy'},1800);
+  }));
+}
+</script>
+</body>
+</html>
